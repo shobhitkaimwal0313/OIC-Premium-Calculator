@@ -1,0 +1,400 @@
+{
+ "updated": "2026-12-21",
+ "note": "Admin file. 'rules' holds discounts, loadings and limits. 'overrides' holds rate tables that replace the chart rates, as CSV text: sum insured, then one premium per age band. Leave overrides empty to use the official chart rates built into the app. Make changes with admin.html, then upload the downloaded file here.",
+ "rules": {
+  "yec": {
+   "familyPct": 10,
+   "onlinePct": 10,
+   "onlineCap": 2000,
+   "tpaPct": 5.5,
+   "ncbPct": 2,
+   "floaterShares": [
+    100,
+    75,
+    50
+   ],
+   "gstPct": 0
+  },
+  "osss": {
+   "familyPct": 5,
+   "onlinePct": 10,
+   "onlineCap": 5000,
+   "tpaPct": 5.5,
+   "ncbPct": 2,
+   "floaterUpTo65Pct": 55,
+   "floaterAbove65Pct": 75,
+   "loadingFresh": [
+    10,
+    25,
+    50
+   ],
+   "loadingClaimFree": [
+    5,
+    15,
+    50
+   ],
+   "paPerLakh": 50,
+   "paFamilyPct": 10,
+   "gstPct": 0,
+   "minSI": {
+    "Premium": {
+     "ind": 200000,
+     "flo": 300000
+    },
+    "Elite": {
+     "ind": 300000,
+     "flo": 500000
+    },
+    "Royal": {
+     "ind": 700000,
+     "flo": 1000000
+    }
+   },
+   "paMaxLakh": {
+    "Premium": [
+     10,
+     5
+    ],
+    "Elite": [
+     20,
+     10
+    ],
+    "Royal": [
+     50,
+     20
+    ]
+   },
+   "copayPct": [
+    7.5,
+    15
+   ],
+   "copayAmt": {
+    "100000": [
+     7500,
+     15000
+    ],
+    "200000": [
+     10000,
+     20000
+    ],
+    "300000": [
+     10000,
+     20000
+    ],
+    "400000": [
+     15000,
+     30000
+    ],
+    "500000": [
+     15000,
+     30000
+    ],
+    "600000": [
+     15000,
+     30000
+    ],
+    "700000": [
+     20000,
+     30000
+    ],
+    "800000": [
+     20000,
+     30000
+    ],
+    "900000": [
+     20000,
+     30000
+    ],
+    "1000000": [
+     20000,
+     30000
+    ],
+    "1200000": [
+     20000,
+     40000
+    ],
+    "1500000": [
+     20000,
+     40000
+    ],
+    "1800000": [
+     20000,
+     40000
+    ],
+    "2000000": [
+     20000,
+     40000
+    ],
+    "2500000": [
+     25000,
+     50000
+    ],
+    "3000000": [
+     25000,
+     50000
+    ],
+    "4000000": [
+     25000,
+     50000
+    ],
+    "5000000": [
+     25000,
+     50000
+    ]
+   },
+   "roomRentPct": {
+    "upTo500000": [
+     20,
+     35
+    ],
+    "upTo1000000": [
+     15,
+     30
+    ]
+   },
+   "migration": {
+    "migHFF": {
+     "basePct": 5,
+     "higherSIPct": 5,
+     "maxPct": 10
+    },
+    "migIMP": {
+     "basePct": 5,
+     "higherSIPct": 5,
+     "maxPct": 10
+    },
+    "migHFF1": {
+     "year1Pct": 25,
+     "year2Pct": 20
+    }
+   },
+   "pedPct": {
+    "Premium": {
+     "3to2": 20,
+     "3to1": 30,
+     "3to0": 50
+    },
+    "Elite": {
+     "2to1": 20,
+     "2to0": 30
+    },
+    "Royal": {
+     "2to1": 20,
+     "2to0": 30,
+     "1to0": 30
+    }
+   }
+  },
+  "hff": {
+   "floaterShares": [
+    100,
+    100,
+    50,
+    40
+   ],
+   "restore": [
+    {
+     "max": 100000,
+     "p": [
+      15,
+      25
+     ]
+    },
+    {
+     "max": 400000,
+     "p": [
+      12,
+      22
+     ]
+    },
+    {
+     "max": 1000000,
+     "p": [
+      10,
+      18
+     ]
+    }
+   ],
+   "waiver": {
+    "Silver": [
+     20,
+     0
+    ],
+    "Gold": [
+     15,
+     30
+    ],
+    "Diamond": [
+     15,
+     25
+    ],
+    "Platinum": [
+     15,
+     25
+    ]
+   },
+   "copayRemovalPct": 17,
+   "lhsb": [
+    3,
+    5
+   ],
+   "paPerLakh": 60,
+   "paFamilyPct": 10,
+   "paMaxLakh": {
+    "Silver": [
+     5,
+     3
+    ],
+    "Gold": [
+     10,
+     5
+    ],
+    "Diamond": [
+     15,
+     10
+    ],
+    "Platinum": [
+     20,
+     10
+    ]
+   },
+   "gstPct": 0
+  },
+  "bgr": {
+   "dw": {
+    "flexa": [
+     0.056,
+     0.109,
+     0.164,
+     0.22,
+     0.277,
+     0.335,
+     0.392,
+     0.451,
+     0.509,
+     0.556
+    ],
+    "stfi": [
+     0.075,
+     0.155,
+     0.23,
+     0.311,
+     0.391,
+     0.477,
+     0.557,
+     0.643,
+     0.723,
+     0.804
+    ],
+    "eq": [
+     0.05,
+     0.103,
+     0.153,
+     0.207,
+     0.261,
+     0.318,
+     0.371,
+     0.429,
+     0.482,
+     0.536
+    ],
+    "terr": [
+     0.07,
+     0.165,
+     0.245,
+     0.332,
+     0.417,
+     0.508,
+     0.594,
+     0.686,
+     0.772,
+     0.857
+    ],
+    "rent": [
+     0.048,
+     0.092,
+     0.134,
+     0.174,
+     0.211,
+     0.247,
+     0.28,
+     0.312,
+     0.341,
+     0.369
+    ]
+   },
+   "soc": {
+    "flexa": 0.121,
+    "stfi": 0.15,
+    "terr": 0.08,
+    "eq": [
+     0.05,
+     0.1,
+     0.15,
+     0.25
+    ],
+    "rent": 0.102
+   },
+   "kutcha": 4,
+   "minPremium": 200,
+   "doDiscPct": 40,
+   "maxDiscPct": 50,
+   "maxLoadPct": 50,
+   "gstPct": 18
+  },
+  "imp": {
+   "entryLoadPct": 10,
+   "familyPct": 10,
+   "copayPct": [
+    10,
+    20
+   ],
+   "copayMinSI": 200000,
+   "tpaPct": 5.5,
+   "maxSIAfter65": 500000,
+   "paYear": {
+    "200000": 132,
+    "400000": 264,
+    "600000": 396,
+    "800000": 528,
+    "1000000": 660
+   },
+   "paHalf": {
+    "200000": 68,
+    "400000": 136,
+    "600000": 206,
+    "800000": 275,
+    "1000000": 343
+   },
+   "paMaxChildLakh": 4,
+   "gstPct": 0
+  },
+  "stu": {
+   "floaterShares": [
+    100,
+    50,
+    40
+   ],
+   "ageLoadPct": 10,
+   "roomRent": [
+    {
+     "max": 500000,
+     "p": 20
+    },
+    {
+     "max": 1000000,
+     "p": 10
+    },
+    {
+     "max": 1000000000000,
+     "p": 5
+    }
+   ],
+   "familyPct": 10,
+   "loyaltyPct": 10,
+   "staffPct": 33,
+   "gstPct": 0
+  }
+ },
+ "overrides": {}
+}
