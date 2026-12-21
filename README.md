@@ -8,6 +8,7 @@ An installable phone app (PWA) for indicative premiums on five Oriental health p
 - `rates.json` – discounts, loadings and any rate tables you change
 - `manifest.webmanifest`, `sw.js`, `*.png` – app name, offline support and icons
 - `jspdf.umd.min.js` – makes the PDF quotes, also offline
+- `OICL-Calculator-Guide.pdf`, `tutorial.mp4` – user guide and video, shown on the How to use page
 
 ## Upload or update (no Claude account needed for users)
 1. Open your repository on GitHub (for example `nvkoicl/PREMIUM-CALCULATOR`).
