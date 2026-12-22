@@ -1,14 +1,14 @@
 {
   "name": "OICL Premium Calculator",
   "short_name": "OICL Premium",
-  "description": "Indicative premiums for Oriental health policies and Bharat Griha Raksha home insurance. Unofficial.",
+  "description": "Indicative premiums for Oriental health, fire and commercial motor policies. Unofficial.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#163a66",
-  "theme_color": "#21507e",
+  "background_color": "#1d4f91",
+  "theme_color": "#1d4f91",
   "icons": [
     {
       "src": "icon-192.png",
