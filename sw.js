@@ -1,6 +1,6 @@
 // Offline support for the OICL Premium Calculator.
 // Change VERSION whenever you upload a new index.html, so phones pick it up.
-const VERSION = "v20261223-0930";
+const VERSION = "v20261223-1225";
 const CACHE = "oicl-premium-" + VERSION;
 const SHELL = ["./", "index.html", "rates.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png", "jspdf.umd.min.js"];
 
