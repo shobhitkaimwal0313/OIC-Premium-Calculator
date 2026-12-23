@@ -381,15 +381,17 @@ body.pick .chk{min-height:40px}
 <section id="p-gcv" hidden>
 <div class="step"><h2><i>1</i>Vehicle</h2><div id="gcv-veh"></div></div>
 <div class="step"><h2><i>2</i>Cover</h2><div id="gcv-cov"></div></div>
-<details class="step opt"><summary><i>3</i>Add-ons and discounts<span class="n">None</span></summary><div id="gcv-opts"></div></details>
-<details class="step opt"><summary><i>4</i>Driver and liability<span class="n">None</span></summary><div id="gcv-liab"></div></details>
+<details class="step opt"><summary><i>3</i>NCB and discounts<span class="n">None</span></summary><div id="gcv-opts"></div></details>
+<details class="step opt"><summary><i>4</i>Add-ons<span class="n">None</span></summary><div id="gcv-addon"></div></details>
+<details class="step opt"><summary><i>5</i>Driver and liability<span class="n">None</span></summary><div id="gcv-liab"></div></details>
   <div id="gcv-out"></div>
 </section>
 <section id="p-pcv" hidden>
 <div class="step"><h2><i>1</i>Vehicle</h2><div id="pcv-veh"></div></div>
 <div class="step"><h2><i>2</i>Cover</h2><div id="pcv-cov"></div></div>
-<details class="step opt"><summary><i>3</i>Add-ons and discounts<span class="n">None</span></summary><div id="pcv-opts"></div></details>
-<details class="step opt"><summary><i>4</i>Driver and liability<span class="n">None</span></summary><div id="pcv-liab"></div></details>
+<details class="step opt"><summary><i>3</i>NCB and discounts<span class="n">None</span></summary><div id="pcv-opts"></div></details>
+<details class="step opt"><summary><i>4</i>Add-ons<span class="n">None</span></summary><div id="pcv-addon"></div></details>
+<details class="step opt"><summary><i>5</i>Driver and liability<span class="n">None</span></summary><div id="pcv-liab"></div></details>
   <div id="pcv-out"></div>
 </section>
 
@@ -1070,6 +1072,20 @@ function highlights(q){const I=q.info||{},sis=I.sis&&I.sis.length?I.sis:[0],plan
   add('Key limits',[['Room rent, ICU','1% and 2% of sum insured a day; related charges (not medicines, implants) proportionate for a costlier room'],['Ambulance','₹2,000 or 1% of sum insured (lower) a trip, ₹4,000 a year'],['Robotic surgery','10% of sum insured, up to '+bySI(sis,s=>s<=1e6?'₹1 L':'₹2 L')]]);
   add('Waiting periods',[...WAIT_STD('36 months'),LISTED('2 years','3 years','1 year')]);
   add('Not covered',[...EXCL_STD,['Maternity','Childbirth and infertility treatment']])}
+ const FIRE_EV=['Insured events','Fire, lightning, explosion or implosion, storm, cyclone, flood and inundation, earthquake, subsidence and landslide, bush fire, impact damage, riot, strike and malicious damage, missile testing, bursting or overflowing of water tanks and pipes, sprinkler leakage; theft within 7 days of an insured event'];
+ const FIRE_NOT=[['Deliberate acts','Loss caused deliberately by the insured or with their connivance'],['War, nuclear','War and similar events; nuclear radiation and contamination'],['Pollution','Pollution or contamination, unless caused by or causing an insured event'],['Electrical breakdown','Electrical damage to the machine itself from short circuit, over-running or similar (resulting fire covered)'],['Missing items','Missing or mislaid property, and property removed from the premises'],['Consequential loss','Loss of income, market or time, and reduced market value after repair']];
+ if(I.p==='bgr'){
+  add('Main covers',[FIRE_EV,['Terrorism','Covered when included in the quote'],['Home contents','Inbuilt cover for general contents: 20% of the building sum insured, up to ₹10 lakh'],['Loss of rent','Loss of rent, or rent for alternative accommodation, while the home is unfit to live in after an insured event'],['Escalation','Building sum insured rises by 10% a year automatically (up to 100% on long-term policies)'],['Optional covers','Valuables (jewellery, silver, art) on agreed value; personal accident ₹5 lakh each for policyholder and spouse']]);
+  add('Key limits',[['Architect and engineer fees','Up to 5% of the claim'],['Debris removal','Up to 2% of the claim'],['Under-insurance','Not applied: claims are not cut for a low sum insured'],['Basis','Building: cost of repair or reconstruction; contents: repair or replacement']]);
+  add('Not covered',[...FIRE_NOT,['Valuables and cash','Bullion, unset stones, cash, documents and vehicles, unless specifically insured']])}
+ if(I.p==='bsus'||I.p==='blus'){const L_=I.p==='blus';
+  add('Main covers',[FIRE_EV,['Terrorism','Covered when included in the quote'],['Basis of settlement','Building, plant and machinery, furniture: reinstatement value; stock at landed, input or manufacturing cost'],['Additions and alterations','Up to 15% of the item sum insured (not stock)'],['Stock','Stock on floater basis between listed locations; temporary removal for processing up to 10% of value'],['Specific contents','Money ₹50,000; documents ₹50,000; computer data ₹5 lakh; personal effects ₹15,000 a person (up to 20)'],['Start-up expenses',L_?'Up to ₹5 lakh':'Up to ₹1 lakh'],['Municipal regulations','Extra cost of rebuilding to meet municipal rules']]);
+  add('Key limits',[['Eligibility',L_?'Total insurable value at one location above ₹5 crore, up to ₹50 crore':'Total insurable value at one location up to ₹5 crore'],['Under-insurance','Waived up to 15%; beyond that the claim is reduced in proportion'],['Professional fees','Up to 5% of the claim'],['Debris removal','Up to 2% of the claim'],['Excess',L_?'5% of each claim, minimum ₹10,000':'₹5,000 each claim']]);
+  add('Not covered',[...FIRE_NOT,['Unoccupied premises','Premises left unoccupied for more than 30 days without prior approval'],['Process losses','Spoilage from stoppage of a process; cold-storage stock spoilt by temperature change'],['Valuables','Bullion, unset stones, curios and works of art, unless declared separately']])}
+ if(I.p==='gcv'||I.p==='pcv'){const s_=S[I.p]||{},pk=s_.pkg!=='tp',P_=I.p==='pcv';
+  add('Main covers',[pk?['Own damage','Fire, explosion, self-ignition, lightning, theft, riot and strike, malicious act, terrorism, flood, storm, earthquake, landslide, accident, and transit by road, rail, waterway or air']:['Own damage','Not covered: liability-only policy'],['Third party, injury','Death or bodily injury to third parties: unlimited, as per the Motor Vehicles Act'+(P_?', including passengers':'')],['Third party, property',s_.tppd?'Damage to third-party property: restricted to ₹6,000':'Damage to third-party property: up to ₹7.5 lakh'],['Owner-driver PA','₹15 lakh for death or permanent disability'],['Paid driver','Legal liability to paid drivers and employees named in the policy'],pk&&['Add-ons in this quote',[s_.nil&&'Nil depreciation',s_.cons&&'Consumables',s_.imt23&&'IMT 23',+s_.tow&&'Towing ₹'+Math.min(+s_.tow,20000).toLocaleString('en-IN'),s_.geo&&'Geographical extension'].filter(Boolean).join(', ')||'None selected']]);
+  add('Key limits',[pk&&['Insured value','Claims paid up to the IDV; total loss paid at IDV'],pk&&['Depreciation on parts',s_.nil?'Waived (nil depreciation add-on)':'Rubber, nylon, plastic, tyres, tubes, batteries 50%; fibre glass 30%; glass nil; metal parts by vehicle age, 5% to 50%'],pk&&['No claim bonus','Lost on a claim; rises 20% to 50% on claim-free renewals'],['Excess','Compulsory excess applies on own-damage claims as per the policy']]);
+  add('Not covered',[['Drink or drugs','Driving under the influence of alcohol or drugs'],['Licence','Driver without a valid licence for that vehicle class'],['Use limits','Use outside the policy limitations, such as wrong permit or route'],['Wear and tear','Wear and tear, mechanical or electrical breakdown'],['Consequential loss','Loss of use, earnings or business'],['War, nuclear','War and similar events; nuclear risks']])}
  return out}
 
 // ---------- Bharat Laghu Udyam Suraksha (TEST): Fire treaty changes w.e.f. 01-01-2025 (HO Techno Marketing, 03.01.2025) ----------
@@ -1293,6 +1309,7 @@ function closeSheet(){$('sheet').hidden=true;document.querySelector('#sheet .sh'
 $('sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
 const GLOSS={
+ mproposal:['Type of proposal','Brand new: the first policy for a new vehicle, so no NCB applies. Renewal: continuing the cover of a vehicle that is already insured; enter the NCB due on this policy under NCB and discounts.'],
  floater:['Individual or family floater','Individual: each member has their own sum insured. Family floater: one sum insured is shared by the whole family. A floater usually costs less, but one big claim can use up the cover for everyone that year.'],
  si:['Sum insured','The most the policy will pay in a policy year. Choose enough to cover a major hospital stay where you live; costs are higher in big cities and rise with age.'],
  zone:['Zone','Premiums depend on where you live. Zone I covers the big cities where hospitals cost more, so it is priced higher; Zone II is the rest of India. Pick the zone where the insured family lives.'],
@@ -1317,8 +1334,8 @@ const GLOSS={
  terrorism:['Terrorism cover','Pays for damage to the home or contents caused by an act of terrorism. It is optional and charged separately.'],
  flexa:['FLEXA','The basic fire cover: Fire, Lightning, EXplosion and Aircraft damage. Discounts and loadings apply only to this part of the premium.']};
 const TIPS=[[/earthquake zone/i,'eqzone'],[/deductible/i,'deductible'],[/co-?pay/i,'copay'],[/room rent/i,'roomrent'],[/\bPED\b|pre-existing/i,'ped'],[/terrorism/i,'terrorism'],[/FLEXA/,'flexa'],[/type of proposal/i,'proposal'],[/payment option/i,'payment'],[/\bTPA\b/,'tpa'],[/restoration/i,'restore'],[/waiver/i,'waiver'],[/policy term/i,'term'],[/occupancy/i,'occupancy'],[/^construction/i,'kutcha'],[/^building/i,'building'],[/^contents/i,'contents'],[/loss of rent/i,'rent'],[/cover type|^basis/i,'floater'],[/\bzone\b/i,'zone'],[/PA cover/i,'pa'],[/cumulative bonus|no.claim|\bNCB\b/i,'ncb'],[/sum insured/i,'si']];
-function addTips(){document.querySelectorAll('main .f>span:first-child,main .chk>span,main .mem .grid>label').forEach(el=>{if(el.querySelector('.ib'))return;const txt=(el.firstChild?.textContent||'').trim();const hit=TIPS.find(([r])=>r.test(txt));if(!hit)return;
- const b=document.createElement('button');b.type='button';b.className='ib';b.dataset.tip=hit[1];b.setAttribute('aria-label','What is '+GLOSS[hit[1]][0]+'?');b.textContent='i';el.insertBefore(b,el.firstChild.nextSibling)})}
+function addTips(){document.querySelectorAll('main .f>span:first-child,main .chk>span,main .mem .grid>label').forEach(el=>{if(el.querySelector('.ib'))return;const txt=(el.firstChild?.textContent||'').trim();const hit=TIPS.find(([r])=>r.test(txt));if(!hit)return;const mot=el.closest('#p-gcv,#p-pcv');if(hit[1]==='zone'&&mot)return;const tk=hit[1]==='proposal'&&mot?'mproposal':hit[1];
+ const b=document.createElement('button');b.type='button';b.className='ib';b.dataset.tip=tk;b.setAttribute('aria-label','What is '+GLOSS[tk][0]+'?');b.textContent='i';el.insertBefore(b,el.firstChild.nextSibling)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tip]');if(!b)return;e.preventDefault();e.stopPropagation();const [h,x]=GLOSS[b.dataset.tip];openSheet(`<h2 id="sh-h">${esc(h)}</h2><p class="sh-p">${esc(x)}</p><button class="btn p" type="button" data-close>Got it</button>`)},true);
 // cover guide
 const CITY=[['metro','Metro city'],['city','Other city'],['town','Small town or village']];
@@ -1444,7 +1461,8 @@ function maxOD(kind,s,yrs,idv){const nw=s.nc==='new',c=s.nc==='nil'?1:0,pick=p=>
  return {pct,why:why+(nw?'':c?', no NCB in expiring policy':', NCB in expiring policy')}}
 const GCLS=[['pub','Public carrier (trucks, tempos)'],['g3pub','3-wheeled goods vehicle']];
 const PCLS=[['taxi','Taxi / cab (up to 6 passengers)'],['auto6','3-wheeler auto (up to 6 passengers)'],['auto17','3-wheeler auto (7 to 17 passengers)'],['bus','Maxi cab / bus'],['school','School bus'],['staff','Staff bus (employees)']];
-function calcMotor(kind){const s=S[kind],R=MV,warn=['Test version: rates are from the 2022 workbook and have not been verified.'],lines=[],disc=[];
+function motorNC(s){if(!s.prop)s.prop=s.nc==='new'?'new':'ren';if(s.prop==='new')s.ncb=0;s.nc=s.prop==='new'?'new':(+s.ncb>0?'ncb':'nil')}
+function calcMotor(kind){const s=S[kind];motorNC(s);const R=MV,warn=['Test version: rates are from the 2022 workbook and have not been verified.'],lines=[],disc=[];
  const yrs=Math.max(0,new Date().getFullYear()-(+s.yom||0)),ab=yrs>=8?2:yrs>=6?1:0,zi={C:0,B:1,A:2}[s.zone]??0,idv=+s.idv||0;
  const goods=kind==='gcv',cls=s.cls,L=(a,v,b,x)=>lines.push({a,b:b||'',v,si:idv,chart:v,share:100,adds:[],subs:[],band:'',...(x||{})});
  let od1=0,odName='Basic own damage';
@@ -1461,10 +1479,10 @@ function calcMotor(kind){const s=S[kind],R=MV,warn=['Test version: rates are fro
   const imt=s.imt23&&!(kind==='pcv'&&cls==='taxi'),imtV=imt?(od1+towV)*R.imt23Pct/100:0;let base=od1+towV;if(imt){L('IMT 23 (extended cover)',imtV,`${R.imt23Pct}% of own damage${towV?' and towing':''}`);base+=imtV}
   if(s.geo){L('Geographical area extension (OD)',R.geoOD);base+=R.geoOD}
   const MX=maxOD(kind,s,yrs,idv),odd=s.dmode==='custom'?Math.min(+s.odd||0,100):(MX.pct??(+s.odd||0));if(s.dmode==='custom'&&MX.pct!=null&&odd>MX.pct)warn.push(`Own damage discount is above the ${MX.pct}% allowed at office level for this case (${MX.why}); it needs approval from above.`);
-  if(odd>0){const v=Math.round(od1+imtV)*odd/100;disc.push({a:`Own damage discount ${odd}%`,b:s.dmode==='custom'?'On basic OD and IMT 23 (not on towing)':`Maximum allowed: ${MX.why}`,v})}
+  if(odd>0){const v=Math.round(od1+imtV)*odd/100;disc.push({a:`Own damage discount ${odd}%`,b:s.dmode==='custom'?'On basic OD and IMT 23 (not on towing)':isOwner?`Maximum allowed: ${MX.why}`:'On basic OD and IMT 23',v})}
   if(s.anti){const v=Math.min(R.antiTheftMax,od1*R.antiTheftPct/100);disc.push({a:'Anti-theft device',b:`${R.antiTheftPct}%, up to ₹${R.antiTheftMax}`,v})}
   const after=base-disc.reduce((a,d)=>a+d.v,0);if(+s.ncb>0)disc.push({a:`No claim bonus ${s.ncb}%`,b:'On own damage after discounts',v:after*s.ncb/100});
-  if(s.nil){if(yrs>=5)warn.push('Nil depreciation is usually offered only for vehicles up to 5 years old.');else{const p=R.nilPct[yrs],v=od1*p/100;L(`Nil depreciation add-on (${p}%)`,v,'By vehicle age');if(kind==='pcv'&&(cls==='bus'||cls==='school'||cls==='staff')&&!s.imt23)warn.push('IMT 23 is compulsory with nil depreciation for buses.')}}
+  if(s.nil){if(yrs>=5)warn.push('Nil depreciation is usually offered only for vehicles up to 5 years old.');else{const p=R.nilPct[yrs],v=od1*p/100;L(`Nil depreciation add-on (${p}%)`,v,'By vehicle age');const nd=s.ndmode==='custom'?Math.max(0,Math.min(+s.ndd||0,100)):20;if(nd>20)warn.push(`Nil depreciation discount is above the 20% allowed; it needs approval.`);if(nd>0)disc.push({a:`Nil depreciation discount ${nd}%`,b:'On the nil depreciation premium',v:v*nd/100});if(s.nilren&&s.nc!=='new')disc.push({a:'Nil Dep Renewal discount 5%',b:'Expiring policy with The Oriental Insurance Company Limited',v:v*.05});if(kind==='pcv'&&(cls==='bus'||cls==='school'||cls==='staff')&&!s.imt23)warn.push('IMT 23 is compulsory with nil depreciation for buses.')}}
   if(s.cons){const v=idv*R.consPct/100;L('Consumables add-on',v,`${R.consPct}% of IDV`)}
   if(false&&s.rti){if(yrs>2)warn.push('Return to invoice is offered only up to 2 years old.');else{const p=R.rtiPct[yrs],v=idv*p/1000;L(`Return to invoice (${p}% of IDV/10)`,v)}}
  }
@@ -1486,13 +1504,13 @@ function calcMotor(kind){const s=S[kind],R=MV,warn=['Test version: rates are fro
  const gross=lines.reduce((a,l)=>a+l.v,0),gTP=goods?R.gstTP:R.gstOD,gstOD=Math.round((odR+tpOther)*R.gstOD/100),gstTP=Math.round(tpBasic*gTP/100),gst=gstOD+gstTP,tot=odR+Math.round(tpBasic+tpOther)+gst;
  const name=goods?GCLS.find(x=>x[0]===cls)[1]:kind==='pcv'?PCLS.find(x=>x[0]===cls)[1]:(cls==='tractor'?'Tractor up to 6 HP':'Miscellaneous vehicle');
  const q={file:'Motor-test',fire:true,motor:true,title:`Motor (test) · ${name} · ${s.pkg==='pkg'?'Package':'Liability only'}`,lines,gross,disc,extra:[],gst,gstPct:18,gstLabel:goods?`Own damage, PA and LL 18%: ${inr(gstOD)}; basic third party ${gTP}% (goods carriage): ${inr(gstTP)}`:`18% on the whole premium`,total:tot,per:'per year',warn,netMembers:true};
- q.meta=[['Product','Commercial vehicle (test)'],['Class',name],['Cover',s.pkg==='pkg'?'Package (OD + TP)':'Liability only'],['Zone',s.zone],['Year of manufacture',String(s.yom)],...(s.pkg==='pkg'?[['IDV','₹'+lakh(idv)]]:[]),...(goods&&(cls==='pub'||cls==='pvt')?[['GVW',(+s.gvw).toLocaleString('en-IN')+' kg']]:[]),...(kind==='pcv'?[['Passengers',String(s.seats)]]:[])];
+ q.meta=[['Product','Commercial vehicle (test)'],['Proposal',s.prop==='new'?'Brand new':'Renewal'],['Class',name],['Cover',s.pkg==='pkg'?'Package (OD + TP)':'Liability only'],['Zone',s.zone],['Year of manufacture',String(s.yom)],...(s.pkg==='pkg'?[['IDV','₹'+lakh(idv)]]:[]),...(goods&&(cls==='pub'||cls==='pvt')?[['GVW',(+s.gvw).toLocaleString('en-IN')+' kg']]:[]),...(kind==='pcv'?[['Passengers',String(s.seats)]]:[])];
  q.text=quoteText(q);return q}
-function renderMotor(kind){const s=S[kind];const num=(f,label,v,note,step)=>`<label class="f"><span>${esc(label)}</span><input type="number" inputmode="numeric" min="0" step="${step||1}" data-f="${f}" value="${+v||''}" placeholder="0">${note?`<span class="note" style="font-weight:400">${esc(note)}</span>`:''}</label>`;
+function renderMotor(kind){const s=S[kind];motorNC(s);const num=(f,label,v,note,step)=>`<label class="f"><span>${esc(label)}</span><input type="number" inputmode="numeric" min="0" step="${step||1}" data-f="${f}" value="${+v||''}" placeholder="0">${note?`<span class="note" style="font-weight:400">${esc(note)}</span>`:''}</label>`;
  if(kind==='gcv'&&!['pub','g3pub'].includes(s.cls))s.cls='pub';
  const cls=kind==='gcv'?fseg('cls','Vehicle type',[['pub','Trucks, tempos'],['g3pub','3-wheeled goods']],s.cls):kind==='pcv'?fsel('cls','Vehicle class',PCLS,s.cls):fseg('cls','Vehicle type',[['oth','Miscellaneous'],['tractor','Tractor ≤ 6 HP']],s.cls);
  const zones=kind==='pcv'&&s.cls==='taxi'?[['A','Zone A'],['B','Zone B']]:[['A','Zone A'],['B','Zone B'],['C','Zone C']];if(!zones.some(z=>z[0]===s.zone))s.zone=zones[zones.length-1][0];
- $(kind+'-veh').innerHTML=cls+fseg('zone','Zone',zones,s.zone)+'<details class="tip"><summary>Which zone?</summary><p>Zone A: Ahmedabad, Bengaluru, Chennai, Hyderabad, Kolkata, Mumbai, New Delhi, Pune. Zone B: rest of India (and Zone C for commercial vehicles as per the tariff).</p></details>'
+ $(kind+'-veh').innerHTML=cls+fseg('zone','Zone',zones,s.zone)
   +num('yom','Year of manufacture',s.yom)
   +(kind==='gcv'&&(s.cls==='pub'||s.cls==='pvt')?num('gvw','Gross vehicle weight (kg)',s.gvw,'',100):'')
   +(kind!=='misc'?fchk('ev','Electric vehicle',s.ev,'Lower third party premium'):'')
@@ -1501,15 +1519,16 @@ function renderMotor(kind){const s=S[kind];const num=(f,label,v,note,step)=>`<la
   +(kind==='pcv'?num('seats','Passengers (excluding driver)',s.seats):'')
   +(kind==='misc'?fchk('trailer','Trailer attached',s.trailer):'');
  $(kind+'-cov').innerHTML=fseg('pkg','Cover',[['pkg','Package (OD + TP)'],['tp','Liability only']],s.pkg)
-  +(s.pkg==='pkg'?fseg('nc','Expiring policy',[['new','Brand new'],['ncb','Had NCB'],['nil','No NCB']],s.nc||'ncb'):'')
+  +fseg('prop','Type of proposal',[['new','Brand new'],['ren','Renewal']],s.prop)
   +(s.pkg==='pkg'?num('idv','Insured declared value (₹)',s.idv,'',10000)+num('elec','Electrical accessories (₹)',s.elec,'Optional',1000):'')+num('cng','CNG / LPG kit value (₹)',s.cng,'Optional',1000);
- $(kind+'-opts').innerHTML=s.pkg!=='pkg'?'<p class="note">Add-ons and own-damage discounts apply to package policies only.</p>':
-  (()=>{const yrs=Math.max(0,new Date().getFullYear()-(+s.yom||0)),MX=maxOD(kind,s,yrs,+s.idv||0);return fseg('dmode','Own damage discount',[['max',`Maximum allowed (${MX.pct}%)`],['custom','Other %']],s.dmode||'max')
-   +(s.dmode==='custom'?num('odd','Own damage discount %',s.odd,`Up to ${MX.pct}% at office level`):`<p class="note" style="margin:-6px 0 14px">${esc(MX.why)} · ${esc(DSC.src[kind]||'')}</p>`)})()+fsel('ncb','NCB on this policy (next slab if no claim)',[[0,'0%'],[20,'20%'],[25,'25%'],[35,'35%'],[45,'45%'],[50,'50%']],s.ncb,'No claim last year: one step up from the expiring NCB (0 → 20 → 25 → 35 → 45 → 50%). Claim made: 0%.')
-  +(kind==='pcv'&&s.cls==='taxi'?'':fchk('imt23','IMT 23 (extended cover, +15%)',s.imt23))+fchk('nil','Nil depreciation',s.nil,'10% / 20% / 30% of OD by vehicle age')+fchk('cons','Consumables (0.18% of IDV)',s.cons)
-  +num('tow','Additional towing cover (₹)',s.tow,'Optional, up to ₹20,000',1000)+fchk('geo','Geographical area extension',s.geo)+fchk('anti','Anti-theft device',s.anti)+(kind==='misc'?fchk('overturn','Overturning (0.5% of IDV)',s.overturn):'');
+ $(kind+'-opts').innerHTML=s.pkg!=='pkg'?'<p class="note">NCB and own-damage discounts apply to package policies only.</p>':(
+  (s.prop==='new'?'':fsel('ncb','NCB on this policy (next slab if no claim)',[[0,'0%'],[20,'20%'],[25,'25%'],[35,'35%'],[45,'45%'],[50,'50%']],s.ncb,'No claim last year: one step up from the expiring NCB (0 → 20 → 25 → 35 → 45 → 50%). Claim made: 0%.'))+(()=>{const yrs=Math.max(0,new Date().getFullYear()-(+s.yom||0)),MX=maxOD(kind,s,yrs,+s.idv||0);return fseg('dmode','Own damage discount',[['max',`Maximum allowed (${MX.pct}%)`],['custom','Other %']],s.dmode||'max')
+   +(s.dmode==='custom'?num('odd','Own damage discount %',s.odd,`Up to ${MX.pct}% at office level`):(isOwner?`<p class="note" style="margin:-6px 0 14px">${esc(MX.why)} · ${esc(DSC.src[kind]||'')}</p>`:''))})()+fchk('anti','Anti-theft device',s.anti));
+ $(kind+'-addon').innerHTML=s.pkg!=='pkg'?'<p class="note">Add-ons apply to package policies only.</p>':
+  (kind==='pcv'&&s.cls==='taxi'?'':fchk('imt23','IMT 23 (extended cover, +15%)',s.imt23))+fchk('nil','Nil depreciation',s.nil,'10% / 20% / 30% of OD by vehicle age')+(s.nil?fseg('ndmode','Nil depreciation discount',[['max','Maximum allowed (20%)'],['custom','Other %']],s.ndmode||'max')+(s.ndmode==='custom'?num('ndd','Nil depreciation discount %',s.ndd,'Up to 20%'):''):'')+(s.nil&&s.nc!=='new'?fchk('nilren','Expiring policy with The Oriental Insurance',s.nilren,'Nil Dep Renewal discount: extra 5% on nil depreciation'):'')+fchk('cons','Consumables (0.18% of IDV)',s.cons)
+  +num('tow','Additional towing cover (₹)',s.tow,'Optional, up to ₹20,000',1000)+fchk('geo','Geographical area extension',s.geo)+(kind==='misc'?fchk('overturn','Overturning (0.5% of IDV)',s.overturn):'');
  $(kind+'-liab').innerHTML=fchk('pa','PA cover for owner-driver (₹320)',s.pa)+num('drv','Paid drivers / employees (₹50 each)',s.drv)+(kind!=='pcv'?num('nfpp','Non-fare paying passengers (₹75 each)',s.nfpp):'')+fchk('tppd','Restrict TPPD to ₹6,000',s.tppd);
- for(const k of ['veh','cov','opts','liab'])bindForm($(kind+'-'+k),s)}
+ for(const k of ['veh','cov','opts','addon','liab'])bindForm($(kind+'-'+k),s)}
 
 function calc(){
  const p=S.tab;let q=null,out=null;
@@ -1584,52 +1603,79 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)$('pv-x').cl
 const JSPDF_SRC=window.JSPDF_SRC||'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 let jsp=null;const loadPdf=()=>jsp??=new Promise((ok,no)=>{if(window.jspdf)return ok(window.jspdf.jsPDF);const s=document.createElement('script');s.src=JSPDF_SRC;s.onload=()=>window.jspdf?ok(window.jspdf.jsPDF):no(Error('x'));s.onerror=()=>{jsp=null;no(Error('The PDF maker did not load. Check your internet connection and try again.'))};document.head.append(s)});
 const pdfText=s=>String(s).replace(/₹\s?/g,'Rs. ').replace(/[−–—]/g,'-').replace(/[^\x20-\x7E\xA0-\xFF]/g,'');
-function makePDF(J,q,dateText){
+
+async function svgPng(svg,w,h){h=h||w;const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/png')}finally{URL.revokeObjectURL(u)}}
+const PIE_COL=[[109,74,214],[37,99,176],[14,165,233],[217,119,6],[16,185,129],[236,72,153],[100,116,139]];
+function pieParts(q){let parts=[];const add=(n,v)=>{if(v>0.5){const p=parts.find(x=>x[0]===n);p?p[1]+=v:parts.push([n,v])}};
+ if(q.motor){q.lines.forEach(l=>add(/third party/i.test(l.a)?'Third party':/PA cover|liability|passenger|driver/i.test(l.a)?'PA and liability':'Own damage and add-ons',l.v));const od=parts.find(p=>p[0]==='Own damage and add-ons'),dsc=q.disc.reduce((a,d)=>a+d.v,0);if(od)od[1]=Math.max(0,od[1]-dsc)}
+ else if(q.fire){q.lines.forEach(l=>add(/FLEXA|Fire/i.test(l.a)&&!/STFI|Earthquake|Terror/i.test(l.a)?'Fire (FLEXA)':/STFI/i.test(l.a)?'STFI':/Earthquake/i.test(l.a)?'Earthquake':/Terror/i.test(l.a)?'Terrorism':'Other covers',l.v));(q.extra||[]).forEach(x=>add('Other covers',x.v));const k=(q.gross-q.total+q.gst)>0?(q.total-q.gst)/Math.max(1,parts.reduce((a,p)=>a+p[1],0)):1;parts.forEach(p=>p[1]*=k)}
+ else{const net=q.total-(q.gst||0),g=q.lines.reduce((a,l)=>a+l.v,0)||1;q.lines.forEach(l=>add(l.a.split(',')[0].split(' · ')[0],l.v/g*net))}
+ if(q.gst)add('GST',q.gst);parts.sort((a,b)=>(a[0]==='GST')-(b[0]==='GST')||b[1]-a[1]);if(parts.length>6){const rest=parts.splice(5);parts.push(['Other',rest.reduce((a,p)=>a+p[1],0)])}
+ const PAL=(q.fire||q.motor)?PIE_COL:(window.HPAL||HPAL_DEF).pal;return parts.map((p,i)=>[...p,p[0]==='GST'?[148,163,184]:PAL[i%PAL.length]])}
+async function pdfAssets(q){const out={icon:null,chips:{},pie:null,logo:null,parts:pieParts(q)};
+ try{const el=document.querySelector('#t-'+S.tab+' .ni svg');if(el){const ids=[...new Set((el.outerHTML.match(/url\(#([\w-]+)\)/g)||[]).map(s=>s.slice(5,-1)))];const defs=ids.map(i=>document.getElementById(i)?.outerHTML||'').join('');
+  let s=el.outerHTML.replace(/<svg([^>]*)>/,(m,a)=>`<svg${a.replace(/\sclass="[^"]*"/,'').replace(/\sxmlns="[^"]*"/,'')} xmlns="http://www.w3.org/2000/svg" width="256" height="256"><defs>${defs}</defs>`);out.icon=await svgPng(s,256)}}catch(e){}
+ try{for(const [a] of q.meta.slice(1)){const k=chipIco(a);if(out.chips[k])continue;out.chips[k]=await svgPng(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`,96)}}catch(e){}
+ try{const P=out.parts,tot=P.reduce((a,p)=>a+p[1],0)||1;let a0=-90,arcs='';const cx=150,cy=150,R1=140,R2=88;
+  for(const [n,v,c] of P){const a1=a0+v/tot*360,big=a1-a0>180?1:0,rad=d=>d*Math.PI/180,pt=(r,d)=>`${(cx+r*Math.cos(rad(d))).toFixed(2)} ${(cy+r*Math.sin(rad(d))).toFixed(2)}`;
+   const gi='g'+Math.round(a0*10).toString(36).replace('-','m'),lt=c.map(v=>Math.min(255,v+70)),gd=`<linearGradient id="${gi}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgb(${lt})"/><stop offset="1" stop-color="rgb(${c})"/></linearGradient>`;
+   arcs+=gd+((P.length===1)?`<circle cx="150" cy="150" r="114" fill="none" stroke="url(#${gi})" stroke-width="52"/>`:`<path d="M${pt(R1,a0)} A${R1} ${R1} 0 ${big} 1 ${pt(R1,a1)} L${pt(R2,a1)} A${R2} ${R2} 0 ${big} 0 ${pt(R2,a0)}Z" fill="url(#${gi})" stroke="#fff" stroke-width="3"/>`);a0=a1}
+  arcs+=`<path d="M10 150 A140 140 0 0 1 290 150 L240 150 A90 90 0 0 0 60 150Z" fill="#fff" fill-opacity=".16"/>`;
+  out.pie=await svgPng(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="600" height="600">${arcs}<circle cx="150" cy="150" r="86" fill="#fff"/></svg>`,600)}catch(e){}
+ try{const im=document.querySelector('img.appic');if(im){const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(im,0,0,128,128);out.logo=c.toDataURL('image/png')}}catch(e){}
+ return out}
+const HPAL_DEF={acc:[79,70,229],a2:[129,140,248],a3:[49,46,129],light:[238,240,255],tile:[[240,242,255],[221,226,255]],tileS:[199,206,254],band:[[29,79,145],[109,74,214]],pal:[[99,102,241],[14,165,233],[192,38,211],[37,99,235],[124,58,237],[6,182,212]]};
+function makePDF(J,q,dateText,A={}){
  const doc=new J({unit:'mm',format:'a4'}),L=14,R=196,W=R-L,G=[29,79,145],G2=[43,95,166],GOLD=[124,58,237],GOLD2=[196,181,253],NAVY=[23,62,120],NAVY2=[43,95,166],INK=[23,33,43],MUTE=[94,102,112],UP=[179,52,31],DN=[10,107,59],LINE=[222,228,236],SOFT=[238,243,249];let y=0;
+ const HT=(window.HPAL||HPAL_DEF),HG=!q.fire,ACC=q.motor?[202,138,4]:q.fire?[217,119,6]:HT.acc,ACC2=HT.a2,ACC3=HT.a3,ACCL=q.motor?[254,249,215]:q.fire?[255,243,224]:HT.light,CAT=q.motor?'MOTOR':q.fire?'FIRE':'HEALTH';
  const rs=v=>'Rs. '+Math.round(Math.abs(v)).toLocaleString('en-IN');
  const op=a=>{try{doc.setGState(new doc.GState({opacity:a}))}catch(e){}};
  const font=(size,bold,c=INK)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...c)};
  const fill=c=>doc.setFillColor(...c),stroke=(c,w=0.3)=>{doc.setDrawColor(...c);doc.setLineWidth(w)};
  const grad=(x,y0,w,h,a,b,n=40)=>{for(let i=0;i<n;i++){const t=i/(n-1);fill(a.map((v,k)=>Math.round(v+(b[k]-v)*t)));doc.rect(x+w*i/n,y0,w/n+0.3,h,'F')}};
+ const clipR=(x,y0,w,h,r,fn)=>{try{doc.saveGraphicsState();doc.roundedRect(x,y0,w,h,r,r,null);doc.clip();doc.discardPath();fn();doc.restoreGraphicsState()}catch(e){fn()}};
+ const vgrad=(x,y0,w,h,a,b,n=24)=>{for(let i=0;i<n;i++){const t=i/(n-1);fill(a.map((v,k)=>Math.round(v+(b[k]-v)*t)));doc.rect(x,y0+h*i/n,w,h/n+0.2,'F')}};
+ const gloss=(x,y0,w,h,r,a,b)=>clipR(x,y0,w,h,r,()=>{vgrad(x,y0,w,h,a,b);fill([255,255,255]);for(let i=0;i<8;i++){op(0.30*(1-i/8));doc.rect(x,y0+h*0.45*i/8,w,h*0.45/8+0.1,'F')}op(1)});
  const sgn=v=>(v<0?'- ':'+ ')+rs(v);
  const room=h=>{if(y+h>280){doc.addPage();y=16}};
  const tick=(cx,cy,c)=>{stroke(c,0.6);doc.lines([[1.1,1.1],[2.2,-2.4]],cx-1.6,cy+0.1)};
  const cross=(cx,cy,c)=>{stroke(c,0.6);doc.line(cx-1.2,cy-1.2,cx+1.2,cy+1.2);doc.line(cx+1.2,cy-1.2,cx-1.2,cy+1.2)};
- const H3=(s,c=G,bg=SOFT,kind)=>{room(16);y+=4;c=[255,255,255];bg=NAVY;fill(bg);doc.roundedRect(L,y-4.6,7,7,1.6,1.6,'F');
+ const H3=(s,c=G,bg=SOFT,kind)=>{room(16);y+=4;bg=c===G?ACC:c;c=[255,255,255];if(HG&&bg===ACC){gloss(L,y-4.6,7,7,1.8,ACC2,ACC3)}else{fill(bg);doc.roundedRect(L,y-4.6,7,7,1.8,1.8,'F');op(0.25);fill([255,255,255]);doc.roundedRect(L+0.6,y-4.1,5.8,2.4,1.2,1.2,'F');op(1)}
   if(kind==='ok')tick(L+3.5,y-1.1,c);else if(kind==='x')cross(L+3.5,y-1.1,c);else if(kind==='clock'){stroke(c,0.5);doc.circle(L+3.5,y-1.1,2.2,'S');doc.line(L+3.5,y-1.1,L+3.5,y-2.6);doc.line(L+3.5,y-1.1,L+4.6,y-0.5)}else if(kind==='rs'){font(8,true,c);doc.text('Rs',L+3.5,y-0.1,{align:'center'})}else{fill(c);doc.circle(L+3.5,y-1.1,1.4,'F')}
   font(12,true,INK);doc.text(pdfText(s),L+10,y);y+=6};
  // header
  grad(0,0,210,50,[33,86,156],[17,44,90]);
- op(0.035);fill([255,255,255]);for(let x=-10;x<220;x+=24){doc.triangle(x,0,x+24,0,x+12,21,'F');doc.triangle(x+12,21,x+36,21,x+24,42,'F')}op(1);
+ for(let i=0;i<9;i++){op(0.06);fill([124,58,237]);doc.ellipse(18,50,70-i*7,24-i*2.4,'F');fill([56,189,248]);doc.ellipse(205,0,62-i*6,30-i*3,'F')}op(1);fill([255,255,255]);doc.rect(0,50,210,26,'F');op(0.035);fill([255,255,255]);for(let x=-10;x<220;x+=24){doc.triangle(x,0,x+24,0,x+12,21,'F');doc.triangle(x+12,21,x+36,21,x+24,42,'F')}op(1);fill([255,255,255]);for(let i=0;i<16;i++){op(0.13*(1-i/16));doc.rect(0,i,210,1.02,'F')}op(1);
  const fire=!!q.fire;{const bx=R-17,by=8;op(0.25);fill([10,25,50]);doc.roundedRect(bx+0.4,by+1,17,17,4,4,'F');op(1);fill([255,255,255]);doc.roundedRect(bx,by,17,17,4,4,'F');
-  if(q.motor){fill([250,204,21]);doc.rect(bx+2,by+4.2,8.6,6.6,'F');fill([255,255,255]);doc.rect(bx+3.3,by+6.2,6,0.6,'F');doc.rect(bx+3.3,by+8,6,0.6,'F');fill([37,99,176]);doc.roundedRect(bx+10.6,by+6.4,4.6,4.4,0.8,0.8,'F');fill([224,247,255]);doc.rect(bx+11.4,by+7.2,2.4,1.6,'F');fill([30,41,59]);doc.rect(bx+1.6,by+10.6,13.9,1.1,'F');doc.circle(bx+5,by+12.3,1.6,'F');doc.circle(bx+12.6,by+12.3,1.6,'F');fill([226,232,240]);doc.circle(bx+5,by+12.3,0.6,'F');doc.circle(bx+12.6,by+12.3,0.6,'F')}
+  if(A.icon){doc.addImage(A.icon,'PNG',bx+1.6,by+1.6,13.8,13.8)}
+  else if(q.motor){fill([250,204,21]);doc.rect(bx+2,by+4.2,8.6,6.6,'F');fill([255,255,255]);doc.rect(bx+3.3,by+6.2,6,0.6,'F');doc.rect(bx+3.3,by+8,6,0.6,'F');fill([37,99,176]);doc.roundedRect(bx+10.6,by+6.4,4.6,4.4,0.8,0.8,'F');fill([224,247,255]);doc.rect(bx+11.4,by+7.2,2.4,1.6,'F');fill([30,41,59]);doc.rect(bx+1.6,by+10.6,13.9,1.1,'F');doc.circle(bx+5,by+12.3,1.6,'F');doc.circle(bx+12.6,by+12.3,1.6,'F');fill([226,232,240]);doc.circle(bx+5,by+12.3,0.6,'F');doc.circle(bx+12.6,by+12.3,0.6,'F')}
  else if(fire){const s=1.05,oy=by+2.6;fill([255,122,31]);doc.lines([[-3.5*s,0,-5*s,-2.5*s,-4.2*s,-5*s],[0.8*s,-2.5*s,2.7*s,-3.5*s,3.2*s,-7*s],[1.5*s,2*s,5.8*s,4.5*s,5.6*s,7.8*s],[-0.2*s,2.7*s,-2.1*s,4.2*s,-4.6*s,4.2*s]],bx+8.5,oy+12*s,[1,1],'F',true);
    fill([255,214,110]);doc.lines([[-1.6*s,0,-2.4*s,-1.2*s,-2*s,-2.6*s],[0.4*s,-1.2*s,1.4*s,-1.8*s,2*s,-3.6*s],[0.7*s,1.4*s,2.3*s,2.4*s,2*s,3.8*s],[-0.2*s,1.4*s,-1*s,2.4*s,-2*s,2.4*s]],bx+8.5,oy+12*s-0.3,[1,1],'F',true)}
   else{fill([109,74,214]);doc.circle(bx+6.4,by+7.1,2.8,'F');doc.circle(bx+10.6,by+7.1,2.8,'F');doc.triangle(bx+3.75,by+7.9,bx+13.25,by+7.9,bx+8.5,by+14.2,'F');stroke([255,255,255],0.9);doc.line(bx+8.5,by+6,bx+8.5,by+10.8);doc.line(bx+6.1,by+8.4,bx+10.9,by+8.4)}}
- font(18,true,[255,255,255]);doc.text('Premium quote',L,15);
+ font(18,true,[255,255,255]);doc.text('Premium quote',L,15);{font(7.5,true,[255,255,255]);const pw=doc.getTextWidth(CAT)+8;if(HG)gloss(R-pw,31,pw,5.6,2.8,ACC2,ACC3);else{fill(ACC);doc.roundedRect(R-pw,31,pw,5.6,2.8,2.8,'F')}font(7.5,true,[255,255,255]);doc.text(CAT,R-pw/2,34.8,{align:'center'})}
  font(9.5,false,[201,214,230]);doc.text(doc.splitTextToSize(pdfText(q.meta[0][1]+'  ·  '+dateText),150),L,21.5);
  const amt=Math.round(q.total).toLocaleString('en-IN');font(12,true,[212,226,242]);doc.text('Rs.',L,31.2);const rw=doc.getTextWidth('Rs.')+1.4;font(27,false,[255,255,255]);doc.text(amt,L+rw,36);const tw=rw+doc.getTextWidth(amt);
- font(9.5,false,[201,214,230]);doc.text(pdfText(q.per+(q.gst?' · incl. GST '+rs(q.gst):'')),L+tw+3,36);
+ font(9.5,false,[201,214,230]);doc.text(pdfText(q.per+(q.gst?' · incl. GST '+rs(q.gst):'')),L+tw+3,36);if(/per year/.test(q.per)){font(8.5,true,[255,255,255]);op(0.85);doc.text('About '+rs(q.total/12)+' a month',L+tw+3,31.6);op(1)}
  const ap=applied(q),loads=ap.filter(x=>x.v>0),discs=ap.filter(x=>x.v<0),sL=loads.reduce((a,x)=>a+x.v,0),sD=discs.reduce((a,x)=>a-x.v,0);
  if(sD||sL){const t=sD?'You save '+rs(sD)+' with discounts':'Includes loadings of '+rs(sL);font(9,true,[255,255,255]);const w=doc.getTextWidth(t)+10;op(0.18);fill([255,255,255]);doc.roundedRect(L,40,w,6.4,3.2,3.2,'F');op(1);fill(sD?[123,224,166]:[255,177,153]);doc.circle(L+3.4,43.2,1.1,'F');doc.text(t,L+6,44.4)}
  // chips
  y=57;let x=L;const ch=11.5;q.meta.slice(1).forEach(([a,b])=>{font(10,true);const w=Math.max(doc.getTextWidth(pdfText(b)),(font(7.5,false),doc.getTextWidth(pdfText(a))))+16;if(x+w>R){x=L;y+=ch+2.5}
-  stroke(LINE,0.2);fill([255,255,255]);doc.roundedRect(x,y,w,ch,2.4,2.4,'FD');fill(NAVY);doc.roundedRect(x+2,y+2.5,6.5,6.5,1.6,1.6,'F');fill([255,255,255]);doc.circle(x+5.25,y+5.75,1,'F');
+  stroke(LINE,0.2);fill([255,255,255]);doc.roundedRect(x,y,w,ch,2.4,2.4,'FD');if(HG)gloss(x+2,y+2.5,6.5,6.5,1.6,ACC2,ACC3);else{fill(ACC);doc.roundedRect(x+2,y+2.5,6.5,6.5,1.6,1.6,'F')}const ci=A.chips&&A.chips[chipIco(a)];if(ci)doc.addImage(ci,'PNG',x+3.1,y+3.6,4.3,4.3);else{font(8,true,[255,255,255]);doc.text(pdfText(a).charAt(0).toUpperCase(),x+5.25,y+7.1,{align:'center'})}
   font(7.5,false,MUTE);doc.text(pdfText(a),x+11,y+4.6);font(10,true,INK);doc.text(pdfText(b),x+11,y+9.2);x+=w+2.5});
  y+=ch+6;
  // tiles
- const base=wf(q).base,tw3=(W-6)/3,tiles=[['Chart premium',rs(base),SOFT,G,'rs'],[loads.length+' loading'+(loads.length==1?'':'s'),loads.length?'+ '+rs(sL):'None',loads.length?[253,236,234]:SOFT,loads.length?UP:INK,'+'],[discs.length+' discount'+(discs.length==1?'':'s'),discs.length?'- '+rs(sD):'None',discs.length?[230,245,236]:SOFT,discs.length?DN:INK,'-']];
- tiles.forEach(([a,b,bg,c,s],i)=>{const tx=L+i*(tw3+3);stroke(LINE,0.2);fill(bg===SOFT?[255,255,255]:bg);doc.roundedRect(tx,y,tw3,19,3,3,'FD');fill(bg===SOFT?[246,247,249]:[255,255,255]);doc.circle(tx+5.5,y+5.5,3,'F');font(s==='rs'?6.5:11,true,c);doc.text(s==='rs'?'Rs':s,tx+5.5,y+(s==='rs'?6.4:7.2),{align:'center'});font(8,false,MUTE);doc.text(pdfText(a),tx+10.5,y+6.6);font(12,true,c);doc.text(pdfText(b),tx+4,y+15.2)});
+ const base=wf(q).base,tw3=(W-6)/3,tiles=[['Chart premium',rs(base),ACCL,ACC,'rs'],[loads.length+' loading'+(loads.length==1?'':'s'),loads.length?'+ '+rs(sL):'None',loads.length?[253,236,234]:SOFT,loads.length?UP:INK,'+'],[discs.length+' discount'+(discs.length==1?'':'s'),discs.length?'- '+rs(sD):'None',discs.length?[230,245,236]:SOFT,discs.length?DN:INK,'-']];
+ tiles.forEach(([a,b,bg,c,s],i)=>{const tx=L+i*(tw3+3);stroke(LINE,0.2);fill(bg===SOFT?[255,255,255]:bg);doc.roundedRect(tx,y,tw3,19,3,3,'FD');if(HG&&i===0){clipR(tx,y,tw3,19,3,()=>{vgrad(tx,y,tw3,19,HT.tile[0],HT.tile[1]);fill([255,255,255]);op(0.55);doc.rect(tx,y,tw3,6,'F');op(1)});stroke(HT.tileS,0.3);doc.roundedRect(tx,y,tw3,19,3,3,'S')}fill(bg===SOFT?[246,247,249]:[255,255,255]);doc.circle(tx+5.5,y+5.5,3,'F');font(s==='rs'?6.5:11,true,c);doc.text(s==='rs'?'Rs':s,tx+5.5,y+(s==='rs'?6.4:7.2),{align:'center'});font(8,false,MUTE);doc.text(pdfText(a),tx+10.5,y+6.6);font(12,true,c);doc.text(pdfText(b),tx+4,y+15.2)});
  y+=24;
- if(sD||sL){const pre=q.total-(q.gst||0),bw=Math.max(1,base+sL),bx=W;fill([231,236,242]);doc.roundedRect(L,y,bx,4.5,2.25,2.25,'F');const pw=Math.max(0,pre)/bw*bx;grad(L,y,Math.max(0.1,pw),4.5,[15,42,74],[36,80,138],30);if(sD){fill([63,178,122]);doc.rect(L+pw,y,Math.min(sD/bw*bx,bx-pw),4.5,'F')}
+ if(sD||sL){const pre=q.total-(q.gst||0),bw=Math.max(1,base+sL),bx=W;fill([231,236,242]);doc.roundedRect(L,y,bx,4.5,2.25,2.25,'F');const pw=Math.max(0,pre)/bw*bx;grad(L,y,Math.max(0.1,pw),4.5,[29,79,145],[96,165,250],30);if(sD){fill([63,178,122]);doc.rect(L+pw,y,Math.min(sD/bw*bx,bx-pw),4.5,'F')}
   y+=9;font(8.5,false,MUTE);let kx=L;const key=(c,t)=>{fill(c);doc.roundedRect(kx,y-2.6,3,3,0.8,0.8,'F');doc.text(t,kx+4.5,y);kx+=doc.getTextWidth(t)+11};key([43,110,162],'You pay '+rs(pre)+(q.gst?' + GST':''));if(sD)key([63,178,122],'Saved '+rs(sD));if(sL)key([240,138,108],'Loadings '+rs(sL)+' included');y+=5}
  // rows
  const row=(a,b,c=INK,bold=false,dot)=>{font(10,bold,c);const lines=doc.splitTextToSize(pdfText(a),dot?128:136);room(lines.length*4.6+3);if(dot){fill(dot);doc.circle(L+2,y-1.2,1.2,'F')}doc.text(lines,L+(dot?6:0),y);if(b!=null)doc.text(pdfText(b),R,y,{align:'right'});y+=lines.length*4.6+1.6;stroke(LINE,0.25);doc.setLineDashPattern([0.8,0.8],0);doc.line(L,y-0.6,R,y-0.6);doc.setLineDashPattern([],0);y+=3};
  if(ap.length){H3('Loadings and discounts applied',G,SOFT,'dot');ap.forEach(x=>row(x.n,sgn(x.v),x.v>0?UP:DN,false,x.v>0?[240,138,108]:[63,178,122]))}
- if(!fire&&q.lines.length>1){H3('Member-wise premium',G,SOFT,'dot');const mx=Math.max(...q.lines.map(l=>l.v),1);q.lines.forEach(l=>{room(12);font(10,true);doc.text(pdfText(l.a),L,y);font(8.5,false,MUTE);doc.text(pdfText((l.ded?'Deductible Rs. '+lakh(l.ded)+' · ':'')+'Sum insured Rs. '+lakh(l.si)),L,y+4.2);font(10,true);doc.text(rs(l.v),R,y,{align:'right'});fill([231,236,242]);doc.roundedRect(R-50,y+2,50,2.6,1.3,1.3,'F');grad(R-50,y+2,Math.max(1,50*l.v/mx),2.6,[15,42,74],[36,80,138],14);y+=10;stroke(LINE,0.25);doc.line(L,y-2.4,R,y-2.4);y+=1})}
+ if(!fire&&q.lines.length>1){H3('Member-wise premium',G,SOFT,'dot');const mx=Math.max(...q.lines.map(l=>l.v),1);q.lines.forEach(l=>{room(12);font(10,true);doc.text(pdfText(l.a),L,y);font(8.5,false,MUTE);doc.text(pdfText((l.ded?'Deductible Rs. '+lakh(l.ded)+' · ':'')+'Sum insured Rs. '+lakh(l.si)),L,y+4.2);font(10,true);doc.text(rs(l.v),R,y,{align:'right'});fill([231,236,242]);doc.roundedRect(R-50,y+2,50,2.6,1.3,1.3,'F');grad(R-50,y+2,Math.max(1,50*l.v/mx),2.6,HT.a3,HT.a2,14);y+=10;stroke(LINE,0.25);doc.line(L,y-2.4,R,y-2.4);y+=1})}
  if(fire){H3('Cover-wise premium',G,[255,236,220],'dot');q.lines.forEach(l=>{row(`${l.a}${l.rate!=null?` (${String(+l.rate.toFixed(3))} per mille)`:''}`,rs(l.chart??l.v));(l.adds||[]).forEach(x=>row('   '+x.n+(x.p!=null?` ${x.p}%`:''),sgn(x.v),UP));(l.subs||[]).forEach(x=>row(`   ${x.n} ${x.p}%`,sgn(-x.v),DN))})}
  H3('Premium summary',G,SOFT,'rs');row(fire?'Total of covers':'Gross premium (members)',rs(q.gross),INK,true);(q.extra||[]).filter(x=>x.pre).forEach(x=>row(x.a,sgn(x.v),UP));q.disc.forEach(x=>row(x.a,sgn(-x.v),DN));(q.extra||[]).filter(x=>!x.pre).forEach(x=>row(x.a,sgn(x.v),UP));row(q.gstLabel?'GST ('+q.gstLabel.toLowerCase()+')':'GST',q.gstLabel?rs(q.gst):q.gstPct?q.gstPct+'%: '+rs(q.gst):'Nil');
- room(14);y-=1;grad(L,y-5,W,11,[44,84,135],[58,103,159],40);font(12,false,[255,255,255]);doc.text('Total payable',L+4,y+2);font(12.5,true,[255,255,255]);doc.text(rs(q.total)+(q.per.startsWith('per year')?'':' '+pdfText(q.per.split(' · ')[0])),R-4,y+2,{align:'right'});y+=13;
+ room(14);y-=1;if(HG){clipR(L,y-5,W,11,2.6,()=>{grad(L,y-5,W,11,HT.band[0],HT.band[1],40);fill([255,255,255]);for(let i=0;i<6;i++){op(0.22*(1-i/6));doc.rect(L,y-5+i*0.8,W,0.85,'F')}op(1)})}else grad(L,y-5,W,11,[29,79,145],q.motor?[37,99,176]:q.fire?[180,83,9]:[13,148,136],40);font(12,false,[255,255,255]);doc.text('Total payable',L+4,y+2);font(12.5,true,[255,255,255]);doc.text(rs(q.total)+(q.per.startsWith('per year')?'':' '+pdfText(q.per.split(' · ')[0])),R-4,y+2,{align:'right'});y+=13;
  {const msg=['This is not an official quotation.','All discounts are subject to approval from The Oriental Insurance Company Limited.'],url='https://orientalinsurance.org.in/';
   room(26);stroke(GOLD,0.4);fill([238,244,251]);doc.roundedRect(L,y,W,20,2.5,2.5,'FD');fill(GOLD);doc.rect(L,y,1.4,20,'F');
   font(10,true,NAVY);doc.text(msg[0],L+5,y+6);font(9,false,INK);doc.text(msg[1],L+5,y+11);
@@ -1650,11 +1696,11 @@ function makePDF(J,q,dateText){
  font(8,false,MUTE);doc.text('In case of any difference, the policy wording prevails.',L,y);y+=6}
  font(8.5,false,MUTE);const disc=doc.splitTextToSize((q.motor?"TEST VERSION: motor rates are from a 2022 workbook and are not verified. Do not use for real quotes.":fire?"Indicative premium as per Oriental's system rates and product guidelines, subject to underwriting and the policy terms. GST 18% (CGST 9% + SGST 9%); stamp duty, if any, extra.":"Indicative premium as per Oriental's published premium chart and prospectus, subject to underwriting and the policy terms. GST nil on individual health policies.")+" Unofficial calculator, not issued by The Oriental Insurance Company.",W);
  font(8.5,false,MUTE);room(disc.length*3.8+2);doc.text(disc,L,y+2);
- const np=doc.internal.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);grad(0,293,210,4,[15,42,74],[36,80,138],30);font(8,false,MUTE);doc.text(`OICL Premium Calculator  ·  ${dateText}  ·  Page ${i} of ${np}`,105,290,{align:'center'})}
+ const np=doc.internal.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);grad(0,293,210,4,[29,79,145],[124,58,237],30);font(8,false,MUTE);const ft=`OICL Premium Calculator  ·  ${dateText}  ·  Page ${i} of ${np}`;doc.text(ft,105,290,{align:'center'});if(A.logo){const fw=doc.getTextWidth(ft);doc.addImage(A.logo,'PNG',105-fw/2-6.2,286.4,4.6,4.6)}}
  return doc.output('blob')}
 async function savePDF(q,btn){const msg=$('pv-msg'),o=btn.textContent;btn.disabled=true;btn.textContent='Making PDF…';msg.textContent='';
  try{const J=await loadPdf(),d=new Date(),dateText=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-  const blob=makePDF(J,q,dateText),stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const A=await pdfAssets(q),blob=makePDF(J,q,dateText,A),stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const name=(q.file||(q.meta[0][1].includes('Youth')?'Youth-Eco-Care':'Sampoorna-Swasthya'))+'-quote-'+stamp+'.pdf';
   if(window.claude?.use&&!window.JSPDF_SRC){const dl=await window.claude.use('downloads');if(!dl){msg.textContent='PDF download is not available in this view. Use the installed app, or Copy / WhatsApp.';return}
    try{await dl.save({filename:name,data:blob});msg.textContent='PDF saved.'}catch(e){msg.textContent=e?.code==='declined'?'Download cancelled.':e?.code==='host_unavailable'?'This app cannot save files here. Open the calculator in Chrome to save the PDF.':'Could not save the PDF ('+(e?.code||'error')+').'}}
