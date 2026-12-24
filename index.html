@@ -367,25 +367,31 @@ body.pick .chk{min-height:40px}
   <div id="imp-out"></div>
 </section>
 
-<section id="p-bsus" hidden>
+<section id="p-bsus" class="qh qm" hidden>
 <div class="step"><h2><i>1</i>Occupancy</h2><div id="bsus-occ"></div></div>
 <div class="step"><h2><i>2</i>Location</h2><div id="bsus-loc"></div></div>
 <div class="step"><h2><i>3</i>Sums insured</h2><div id="bsus-si"></div></div>
-<details class="step opt"><summary><i>4</i>Discount, loading, construction and terrorism<span class="n">None</span></summary><div id="bsus-opts"></div></details>
+<div class="step"><h2><i>4</i>Discount, loading, construction and terrorism</h2><div id="bsus-opts"></div></div>
+  <div id="bsus-bd"></div>
+  <div class="qm-act" id="bsus-act"><div class="bd-act"><button type="button" class="btn p" data-pdf="cust">Customer copy</button><button type="button" class="btn" data-pdf="uw">Underwriting copy</button><button type="button" class="btn" data-img>Save as image</button><button type="button" class="btn" data-save>Save quote</button></div><p class="note bd-msg" role="status"></p></div>
   <div id="bsus-out"></div>
 </section>
-<section id="p-blus" hidden>
+<section id="p-blus" class="qh qm" hidden>
 <div class="step"><h2><i>1</i>Occupancy</h2><div id="blus-occ"></div></div>
 <div class="step"><h2><i>2</i>Location</h2><div id="blus-loc"></div></div>
 <div class="step"><h2><i>3</i>Sums insured</h2><div id="blus-si"></div></div>
-<details class="step opt"><summary><i>4</i>Discount and optional covers<span class="n">None</span></summary><div id="blus-opts"></div></details>
+<div class="step"><h2><i>4</i>Discount and optional covers</h2><div id="blus-opts"></div></div>
+  <div id="blus-bd"></div>
+  <div class="qm-act" id="blus-act"><div class="bd-act"><button type="button" class="btn p" data-pdf="cust">Customer copy</button><button type="button" class="btn" data-pdf="uw">Underwriting copy</button><button type="button" class="btn" data-img>Save as image</button><button type="button" class="btn" data-save>Save quote</button></div><p class="note bd-msg" role="status"></p></div>
   <div id="blus-out"></div>
 </section>
-<section id="p-bgr" hidden>
+<section id="p-bgr" class="qh qm" hidden>
 <div class="step"><h2><i>1</i>Policy</h2><div id="bgr-form"></div></div>
 <div class="step"><h2><i>2</i>Sums insured</h2><div id="bgr-si"></div></div>
 <div class="step"><h2><i>3</i>Terrorism cover</h2><div id="bgr-terr"></div></div>
-<details class="step opt"><summary><i>4</i>Discount and loading<span class="n">None</span></summary><div id="bgr-opts"></div></details>
+<div class="step"><h2><i>4</i>Discount and loading</h2><div id="bgr-opts"></div></div>
+  <div id="bgr-bd"></div>
+  <div class="qm-act" id="bgr-act"><div class="bd-act"><button type="button" class="btn p" data-pdf="cust">Customer copy</button><button type="button" class="btn" data-pdf="uw">Underwriting copy</button><button type="button" class="btn" data-img>Save as image</button><button type="button" class="btn" data-save>Save quote</button></div><p class="note bd-msg" role="status"></p></div>
   <div id="bgr-out"></div>
 </section>
 <section id="p-gcv" class="qm" hidden>
@@ -1466,7 +1472,7 @@ const MV={
  tpEV:{goods:[[7500,13642],[12000,23108],[20000,30016],[40000,37357],[1e9,37606]],g3pub:3139,auto6:[1648,789],auto17:[5749,1147],bus:[12192,745],school:[10363,633],staff:[12192,745],taxi:[[30,5134,988],[65,6749,831],[1e9,8945,949]]},
  tp:{g3pub:4492,g3pvt:3922,auto6:[2539,1214],auto17:[6763,1349],bus:[14343,877],school:[12192,745],staff:[14343,877],taxi:[[1000,6040,1162],[1500,7940,978],[1e9,10523,1117]],oth:7267,tractor:1645,trailer:2485},
  gvwLoadPerKg:.27,busSeatLoad:[[61,680],[37,550],[20,450],[0,350]],elecPct:4,cngPct:4,imt23Pct:15,consPct:.18,geoOD:400,geoTP:100,
- cngTP:60,nelecPct:null,cngInPct:null,warPct:null,paPaid:null,paOwner:320,llDriver:50,llNFPP:75,tppdCut:{goods:200,other:150},antiTheftPct:2.5,antiTheftMax:500,nilPct:[10,20,30,30,30],rtiPct:[4.5,5.5,7],gstOD:18,gstTP:5};
+ cngTP:60,nelecPct:null,cngInPct:5,warPct:null,paPaid:null,paOwner:320,llDriver:50,llDriverPCV:25,llNFPP:75,tppdCut:{goods:200,other:150},antiTheftPct:2.5,antiTheftMax:500,nilPct:[10,20,30,30,30],rtiPct:[4.5,5.5,7],gstOD:18,gstTP:5};
 // Own damage discount: maximum allowed at operating office level.
 // GCCV: Revised Festival Discount (Oct 2026); PCCV: Discount Structure Motor LoB w.e.f. 01/06/2026.
 // Each pair is [expiring policy had NCB, no NCB in expiring policy / roll over].
@@ -1504,15 +1510,16 @@ function calcMotor(kind){const s=S[kind];motorNC(s);const R=MV,warn=['Test versi
   if(kind==='pcv'&&(cls==='bus'||cls==='school'||cls==='staff')){const v=R.busSeatLoad.find(([n])=>s.seats>=n)[1];L('Seating capacity loading',v,`${s.seats} seats`);od1+=v}
   if(+s.elec>0){const v=s.elec*R.elecPct/100;L('Electrical accessories',v,`${R.elecPct}% of ₹${lakh(+s.elec)}`);od1+=v}
   if(+s.nelec>0&&R.nelecPct!=null){if(R.nelecPct==null){L('Non-electrical accessories',0,'Rate to be confirmed');warn.push('Non-electrical accessories: rate not set yet, so it is not in the premium.')}else{const v=s.nelec*R.nelecPct/100;L('Non-electrical accessories',v,`${R.nelecPct}% of ₹${lakh(+s.nelec)}`);od1+=v}}
-  if(+s.cng>0){const v=s.cng*R.cngPct/100;L('CNG / LPG kit, external (OD)',v,`${R.cngPct}% of kit value`);od1+=v}
-  if(s.cngin&&R.cngInPct!=null){if(R.cngInPct==null){L('Inbuilt CNG / LPG (OD)',0,'Rate to be confirmed');warn.push('Inbuilt CNG / LPG own damage: rate not set yet, so it is not in the premium.')}else{const v=idv*R.cngInPct/100;L('Inbuilt CNG / LPG (OD)',v,`${R.cngInPct}% of IDV`);od1+=v}}
   if(kind==='misc'&&s.overturn){const v=Math.max(100,idv*.005);L('Overturning',v,'0.5% of IDV, minimum ₹100');od1+=v}
   const towA=Math.min(+s.tow||0,20000);if(+s.tow>20000)warn.push('Additional towing is limited to ₹20,000; quoted at ₹20,000.');
   const towV=towA>0?towA*(towA<=15000?.05:.075):0;if(towV)L('Additional towing charges',towV,`${towA<=15000?5:7.5}% of ₹${towA.toLocaleString('en-IN')} cover`);
   const imt=s.imt23&&!(kind==='pcv'&&cls==='taxi'),imtV=imt?(od1+towV)*R.imt23Pct/100:0;let base=od1+towV;if(imt){L('IMT 23 (extended cover)',imtV,`${R.imt23Pct}% of own damage${towV?' and towing':''}`);base+=imtV}
+  const cngIn=s.cngin&&R.cngInPct!=null?(od1+imtV)*R.cngInPct/100:0;if(cngIn){L('Inbuilt CNG / LPG (OD)',cngIn,`${R.cngInPct}% of basic OD${imt?' and IMT 23':''}`);base+=cngIn}
+  const cngEx=+s.cng>0?s.cng*R.cngPct/100:0;if(cngEx){L('CNG / LPG kit, extra fitted (OD)',cngEx,`${R.cngPct}% of kit value ₹${(+s.cng).toLocaleString('en-IN')}`);base+=cngEx}
+  const cngV=cngIn+cngEx;
   if(s.geo){L('Geographical area extension (OD)',R.geoOD);base+=R.geoOD}
   const MX=maxOD(kind,s,yrs,idv),odd=s.dmode==='custom'?Math.min(+s.odd||0,100):(MX.pct??(+s.odd||0));if(s.dmode==='custom'&&MX.pct!=null&&odd>MX.pct)warn.push(`OD discount above ${MX.pct}% needs approval from the office.`);
-  if(odd>0){const v=Math.round(od1+imtV)*odd/100;disc.push({a:`Own damage discount ${odd}%`,b:s.dmode==='custom'?'On basic OD and IMT 23 (not on towing)':isOwner?`Maximum allowed: ${MX.why}`:'On basic OD and IMT 23',v})}
+  if(odd>0){const v=Math.round(od1+imtV+cngV)*odd/100,on=cngV?'On basic OD, IMT 23 and CNG / LPG':'On basic OD and IMT 23';disc.push({a:`Own damage discount ${odd}%`,b:s.dmode==='custom'?on+' (not on towing)':isOwner?`Maximum allowed: ${MX.why}`:on,v})}
   if(s.anti){const v=Math.min(R.antiTheftMax,od1*R.antiTheftPct/100);disc.push({a:'Anti-theft device',b:`${R.antiTheftPct}%, up to ₹${R.antiTheftMax}`,v})}
   const after=base-disc.reduce((a,d)=>a+d.v,0);let nilNet=0;
   if(s.nil){if(yrs>=5)warn.push('Nil depreciation is usually offered only for vehicles up to 5 years old.');else{const p=R.nilPct[yrs],v=(od1+imtV)*p/100;L(`Nil depreciation add-on (${p}%)`,v,imtV?'On basic OD and IMT 23, by vehicle age':'On basic OD, by vehicle age');const nd=s.ndmode==='custom'?Math.max(0,Math.min(+s.ndd||0,100)):20;if(nd>20)warn.push(`Nil depreciation discount is above the 20% allowed; it needs approval.`);nilNet=v;if(nd>0){disc.push({a:`Nil depreciation discount ${nd}%`,b:'On the nil depreciation premium',v:v*nd/100});nilNet-=v*nd/100}if(s.nilren&&s.nc!=='new'){disc.push({a:'Nil Dep Renewal discount 5%',b:'Expiring policy with The Oriental Insurance Company Limited',v:v*.05});nilNet-=v*.05}if(kind==='pcv'&&(cls==='bus'||cls==='school'||cls==='staff')&&!s.imt23)warn.push('IMT 23 is compulsory with nil depreciation for buses.')}}
@@ -1533,13 +1540,13 @@ function calcMotor(kind){const s=S[kind];motorNC(s);const R=MV,warn=['Test versi
  if(s.geo)TP('Geographical area extension (TP)',R.geoTP);
  if(s.tppd)TP('TPPD restricted to ₹6,000',-(goods?R.tppdCut.goods:R.tppdCut.other));
  if(s.pa)TP('PA cover, owner-driver',R.paOwner,'₹15 L compulsory PA',1);
- if(+s.drv>0)TP('Legal liability, paid driver/employees',R.llDriver*s.drv,`${s.drv} × ₹${R.llDriver}`,1);
+ if(+s.drv>0)TP('Legal liability, paid driver/employees',(kind==='pcv'?R.llDriverPCV:R.llDriver)*s.drv,`${s.drv} × ₹${kind==='pcv'?R.llDriverPCV:R.llDriver}`,1);
  if(+s.padrv>0&&R.paPaid!=null){if(R.paPaid==null){TP('PA cover, paid driver/cleaner',0,'Rate to be confirmed',1);warn.push('PA cover for paid driver/cleaner: rate not set yet, so it is not in the premium.')}else TP('PA cover, paid driver/cleaner',R.paPaid*s.padrv,`${s.padrv} × ₹${R.paPaid}`,1)}
  if(+s.nfpp>0)TP('Legal liability, non-fare passengers',R.llNFPP*s.nfpp,`${s.nfpp} × ₹${R.llNFPP}`,1);
  disc.forEach(d=>d.v=Math.round(d.v));const odR=Math.max(0,Math.round(lines.filter(l=>!l.tp).reduce((a,l)=>a+l.v,0)-disc.reduce((a,d)=>a+d.v,0)));
- const gross=lines.reduce((a,l)=>a+l.v,0),gTP=goods?R.gstTP:R.gstOD,gstOD=Math.round((odR+tpOther)*R.gstOD/100),gstTP=Math.round(tpBasic*gTP/100),gst=gstOD+gstTP,tot=odR+Math.round(tpBasic+tpOther)+gst;
+ const gross=lines.reduce((a,l)=>a+l.v,0),gTP=goods?R.gstTP:R.gstOD,tpR=Math.round(tpBasic+tpOther),half=Math.round((odR+tpR)*R.gstOD/200),gstOD=kind!=='pcv'?Math.round((odR+tpOther)*R.gstOD/100):2*half,gstTP=kind!=='pcv'?Math.round(tpBasic*gTP/100):0,gst=gstOD+gstTP,tot=odR+tpR+gst;
  const name=goods?GCLS.find(x=>x[0]===cls)[1]:kind==='pcv'?PCLS.find(x=>x[0]===cls)[1]:(cls==='tractor'?'Tractor up to 6 HP':'Miscellaneous vehicle');
- const q={file:'Motor-test',fire:true,motor:true,title:`Motor (test) · ${name} · ${s.pkg==='pkg'?'Package':'Liability only'}`,lines,gross,disc,extra:[],gst,gstPct:18,gstLabel:goods?`Own damage, PA and LL 18%: ${inr(gstOD)}; basic third party ${gTP}% (goods carriage): ${inr(gstTP)}`:`18% on the whole premium`,total:tot,per:'per year',warn,netMembers:true};
+ const q={file:'Motor-test',fire:true,motor:true,title:`Motor (test) · ${name} · ${s.pkg==='pkg'?'Package':'Liability only'}`,lines,gross,disc,extra:[],gst,gstPct:18,gstLabel:goods?`Own damage, PA and LL 18%: ${inr(gstOD)}; basic third party ${gTP}% (goods carriage): ${inr(gstTP)}`:(kind==='pcv'?`18% on the whole premium (CGST 9% ${inr(half)} + SGST 9% ${inr(half)})`:`18% on the whole premium`),total:tot,per:'per year',warn,netMembers:true};
  q.meta=[['Product','Commercial vehicle (test)'],['Proposal',s.prop==='new'?'Brand new':'Renewal'],['Class',name],['Cover',s.pkg==='pkg'?'Package (OD + TP)':'Liability only'],['Zone',s.zone+' ('+(mZoneTwo(s)?(s.zone==='A'?'Zone A city':'rest of India'):({A:'metro city',B:'state capital',C:'rest of India'})[s.zone])+')'],['Vehicle age',mAgeTxt(ageM)],...(s.pkg==='pkg'?[['IDV','₹'+lakh(idv)]]:[]),...(goods&&(cls==='pub'||cls==='pvt')?[['GVW',(+s.gvw).toLocaleString('en-IN')+' kg']]:[]),...(kind==='pcv'?[['Passengers',String(s.seats)]]:[])];
  q.ageM=ageM;q.mkind=kind;q.text=quoteText(q);return q}
 function renderMotor(kind){const s=S[kind];
@@ -1571,7 +1578,7 @@ function renderMotor(kind){const s=S[kind];
   (s.prop!=='new'?num('oidv','Expiring IDV (₹)',s.oidv,'',10000,'Optional')+(isOwner?num('dep','Depreciation % (admin)',s.dep,'',1,'10'):''):'')
   +(auto?show('IDV for this policy (₹)','idv',inrFmt(s.idv),true)+(isOwner?'':`<p class="note">Expiring IDV less ${+s.dep||10}% depreciation.</p>`):`<label class="f wide"><span>IDV for this policy (₹)</span><input type="number" inputmode="numeric" min="0" step="10000" data-f="idv" value="${+s.idv||''}" placeholder="0"></label>`)
   +num('elec','Electrical accessories (₹)',s.elec,'',1000)+(MV.nelecPct!=null?num('nelec','Non-electrical accessories (₹)',s.nelec,'',1000):'')
-  +num('cng','External CNG / LPG kit (₹)',s.cng,'',1000)+num('tow','Additional towing (₹)',s.tow,'Up to ₹20,000',1000);
+  +num('cng','Extra fitted CNG / LPG kit value (₹)',s.cng,'',1000)+num('tow','Additional towing (₹)',s.tow,'Up to ₹20,000',1000);
  // 5 add-ons
  $(kind+'-addon').innerHTML=!pkg?'<p class="note">Add-ons apply to package policies only.</p>':
   (kind==='pcv'&&s.cls==='taxi'?'':fchk('imt23','IMT 23 (+15%)',s.imt23))+fchk('nil','Nil depreciation',s.nil)+fchk('cons','Consumables',s.cons)+fchk('geo','Geographical extension',s.geo)+(MV.warPct!=null?fchk('war','War risk',s.war):'')
@@ -1591,6 +1598,15 @@ function renderMotor(kind){const s=S[kind];
  const op=$(kind+'-opts');if(!op.dataset.odw){op.dataset.odw=1;op.addEventListener('input',e=>{if(e.target.dataset.f==='odd')S[kind].dmode='custom'});op.addEventListener('click',e=>{if(e.target.closest('[data-odmax]')){S[kind].dmode='max';render()}})}
  for(const k of ['basic','veh','date','cov','opts','addon','liab'])bindForm($(kind+'-'+k),s);
  $(kind+'-cov').addEventListener('change',e=>{if(e.target.dataset.f==='oidv'||e.target.dataset.f==='dep')render()});op.onchange2||(op.onchange2=1,op.addEventListener('change',e=>{if(e.target.dataset.f==='odd')render()}))}
+function fireBD(q){const r=(a,v,c)=>`<div class="bd-r${c?' '+c:''}"><span>${esc(a)}</span><b>${typeof v==='number'?(v<0?'− ':'')+inr(Math.abs(Math.round(v))):esc(v)}</b></div>`,pre=q.total-(q.gst||0),rows=[];
+ q.lines.forEach(l=>{rows.push(r(l.a+(l.rate!=null?' · '+(+l.rate.toFixed(3))+'‰':''),l.chart??l.v));(l.adds||[]).forEach(x=>rows.push(r(x.n+(x.p!=null?' '+x.p+'%':''),x.v)));(l.subs||[]).forEach(x=>rows.push(r(x.n+(x.p!=null?' '+x.p+'%':''),-Math.abs(x.v),'dn')))});
+ const dr=q.disc.map(d=>r(d.a,-Math.abs(d.v),'dn')),xr=(q.extra||[]).filter(x=>!x.pre).map(x=>r(x.a,x.v));
+ return `<div class="qc bd"><h3><i aria-hidden="true">₹</i>Premium breakdown</h3><div class="bd-b">
+  <div class="bd-tot"><span>Total premium (incl. GST)</span><b>${inr(q.total)}</b></div>
+  <p class="bd-h">Cover-wise premium</p>${rows.join('')}${dr.length?`<p class="bd-s">Discounts</p>${dr.join('')}`:''}${xr.join('')}
+  ${r('Premium',pre,'st')}${r('GST',q.gst?q.gst:'Nil','gs')}
+  <div class="bd-g"><span>Total payable</span><b>${inr(q.total)}</b></div>
+  ${q.warn.length?q.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join(''):''}</div></div>`}
 function healthBD(q){const r=(a,v,c)=>`<div class="bd-r${c?' '+c:''}"><span>${esc(a)}</span><b>${typeof v==='number'?inr(Math.round(v)):esc(v)}</b></div>`,pre=q.total-(q.gst||0);
  return `<div class="qc bd"><h3><i aria-hidden="true">₹</i>Premium breakdown</h3><div class="bd-b">
   <div class="bd-tot"><span>Total premium (incl. GST)</span><b>${inr(q.total)}</b></div>
@@ -1625,8 +1641,8 @@ function calc(){
  if(p==='bsus'){q=calcBSUS();out=$('bsus-out')}
  if(q)q.info={p,plan:(p==='osss'?S.o:S[p])?.plan,sis:[...new Set(q.lines.map(l=>l.si))].sort((a,b)=>a-b),rr:p==='stu'&&S.stu.rr};
  $('bar').hidden=!q;
- const HQ=['yec','osss','hff','stu','imp'].includes(p);
- if(q&&HQ){out.innerHTML='';$(p+'-bd').innerHTML=healthBD(q);const ac=$(p+'-act');ac.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=ac.querySelector('.bd-msg');if(b.dataset.pdf)savePDF({...q,copy:b.dataset.pdf},b,m);else if('img' in b.dataset)saveImage(q,b,m);else if('save' in b.dataset)saveQuote(q,m)}}
+ const FQ=['bgr','bsus','blus'].includes(p),HQ=['yec','osss','hff','stu','imp'].includes(p)||FQ;
+ if(q&&HQ){out.innerHTML='';$(p+'-bd').innerHTML=FQ?fireBD(q):healthBD(q);const ac=$(p+'-act');ac.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=ac.querySelector('.bd-msg');if(b.dataset.pdf)savePDF({...q,copy:b.dataset.pdf},b,m);else if('img' in b.dataset)saveImage(q,b,m);else if('save' in b.dataset)saveQuote(q,m)}}
  if(q&&q.motor){const s=S[p];out.innerHTML='';const bd=$(p+'-bd');bd.innerHTML=motorBD(q);document.querySelectorAll('#p-'+p+' [data-show=age]').forEach(el=>el.textContent=mAgeTxt(q.ageM));document.querySelectorAll('#p-'+p+' [data-show=idv]').forEach(el=>el.textContent=inrFmt(s.idv));
   const ac=$(p+'-act');ac.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=ac.querySelector('.bd-msg');if(b.dataset.pdf)savePDF({...q,copy:b.dataset.pdf},b,m);else if('img' in b.dataset)saveImage(q,b,m);else if('save' in b.dataset)saveQuote(q,m)}}
  if(q){if(!q.motor&&!HQ){out.innerHTML=quoteHTML(q);out.querySelector('[data-copy]').onclick=e=>copy(q.text,e.target)}$('bar-v').textContent=inr(q.total);$('bar-l').textContent=q.per;$('bar-b').onclick=()=>preview(q);optCount()}
@@ -2248,6 +2264,37 @@ details.has-err>summary:after{content:"Check this section";margin-left:auto;font
 .sc-i em{background:#1d4f91!important}
 body:not(.pick) #bn-home{color:light-dark(#1d4f91,#8db6dd)!important}
 .ferr-i:is(input,select){box-shadow:0 0 0 3px rgba(226,85,63,.12)!important}
+
+/* ===== yesterday's theme colours (restored) ===== */
+:root:not([data-theme=dark]) header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M0 0h60L30 52z' fill-opacity='.05'/%3E%3Cpath d='M60 0h60L90 52z' fill-opacity='.02'/%3E%3Cpath d='M30 52h60L60 104z' fill-opacity='.06'/%3E%3Cpath d='M60 0L30 52h60z' fill-opacity='.03'/%3E%3Cpath d='M90 52h30v52H60z' fill-opacity='.025'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#21507e 0%,#2b6ea2 50%,#3f8bc4 100%)!important}
+:root:not([data-theme=dark]) body{background:light-dark(#ffffff,#0f1720)!important}
+.cat[aria-pressed=true]{background:#fff!important;color:#22487a!important;border-color:#fff!important;box-shadow:0 6px 18px rgba(10,20,35,.3)!important}
+.cat[aria-pressed=true] *{color:#22487a!important}
+.cat[aria-pressed=false]{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important;box-shadow:none!important}
+.cat[aria-pressed=false] *{color:#fff!important}
+nav button[aria-selected=true]{background:#dce6f0!important;color:#22487a!important;border-color:#dce6f0!important;box-shadow:none!important}
+nav button[aria-selected=true] *{color:#22487a!important}
+nav button[aria-selected=false]{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.2)!important;box-shadow:none!important}
+nav button[aria-selected=false] .nl{color:#fff!important}
+.step>h2 i,.step>summary i,.qm .qc>h3 i,.qh .step>h2 i{background:#22487a!important;color:#fff!important;box-shadow:none!important}
+.seg{background:light-dark(#f4f5f7,#1b2633)!important;border:1px solid light-dark(#dde1e5,#2a3646)!important}
+.seg button[aria-pressed=true]{background:#22487a!important;color:#fff!important;border-color:#22487a!important;box-shadow:none!important}
+.f select,.f input:not([type=checkbox]):not([type=radio]),.mem input,.mem select,.qm .qg input[type=date]{background:light-dark(#f4f5f7,#1b2633)!important;border:1px solid light-dark(#dde1e5,#2a3646)!important}
+.step,.qm .qc,.qh .step,.hm,.ch,.tl-t,.ch-o{background:var(--card)!important;background-image:none!important;border:1px solid light-dark(#dde1e5,#2a3646)!important;box-shadow:none!important}
+.tl-cmp{background:light-dark(#eef3f8,#1b2633)!important;border-color:#22487a!important}
+#bar{background:#22487a!important;border-color:transparent!important;box-shadow:0 -4px 16px rgba(0,0,0,.15)!important;backdrop-filter:none!important}
+#bar-v{color:#fff!important}#bar-l{color:#dce6f0!important}
+#bar-b{background:#dce6f0!important;background-image:none!important;color:#22487a!important;border-color:#dce6f0!important;box-shadow:none!important}
+.btn.p{background:#22487a!important;background-image:none!important;border-color:#22487a!important;color:#fff!important;box-shadow:none!important}
+.qm .bd-g,.ch-last{background:#22487a!important;background-image:none!important;box-shadow:none!important}
+.sc-i{background:#dce6f0!important;color:#22487a!important;box-shadow:none!important}
+.sc-i em{background:#22487a!important}
+body:not(.pick) #bn-home{color:#22487a!important}
+.qm .bd-tot b,.qm .bd-h,.tl-a,.ch-a,.ch-back,.ch-help b,.ch-ct em{color:#22487a!important}
+
+body #bar,body #bar *:not(button):not(svg):not(path){color:#fff!important}
+body #bar #bar-l{color:#dce6f0!important}
+body #bar button#bar-b,body #bar #bar-b.btn,body #bar #bar-b.btn.p{background:#dce6f0!important;background-image:none!important;color:#22487a!important;border-color:#dce6f0!important;box-shadow:none!important}
 </style>
 </body>
 </html>

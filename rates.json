@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "Admin file. 'rules' holds discounts, loadings and limits. 'overrides' holds rate tables that replace the chart rates, as CSV text: sum insured, then one premium per age band. Leave overrides empty to use the official chart rates built into the app. Make changes with admin.html, then upload the downloaded file here.",
  "rules": {
   "yec": {
